@@ -889,7 +889,7 @@
       <!-- BANNER CỐ ĐỊNH 1920 x 1080 (CHỈ CẦN UP FILE banner.jpg LÊN GITHUB) -->
       <!-- ================================================================= -->
       <div class="w-full max-w-[1920px] mx-auto aspect-[16/9] rounded-[34px] border-3 border-white overflow-hidden shadow-lg bg-gradient-to-br from-[#E8F4FF] via-[#FFFDF5] to-[#FFF5C8]">
-        <!-- Đặt file ảnh của bạn cùng thư mục với index.html và đổi tên thành banner.jpg (hoặc sửa đường dẫn src bên dưới) -->
+        <!-- Đặt file ảnh của bạn cùng thư mục với index.html và đổi tên thành banner.jpg (nếu dùng .png thì sửa src="./banner.png") -->
         <img
           src="./banner.jpg"
           alt="Doan Thi To Uyen Portfolio Banner"
@@ -902,44 +902,22 @@
       <!-- TẦNG 1: HERO BANNER (NHÂN VẬT 3D BÊN TRÁI + LỜI CHÀO BÊN PHẢI)     -->
       <!-- ================================================================= -->
       <header class="deborah-hero-stage relative overflow-hidden p-6 sm:p-10">
-             onclick="document.getElementById('topBannerInput').click()"
-             class="w-full h-full flex flex-col items-center justify-center text-center p-6 cursor-pointer hover:bg-white/30 transition">
-          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-white/95 border-2 border-[#CBE5FF] shadow-md flex items-center justify-center text-3xl sm:text-4xl mb-3 group-hover:scale-110 transition-transform">
-            🖼️
-          </div>
-          <p class="font-extrabold text-base sm:text-2xl text-[#15315B]">
-            Thêm Ảnh Banner Portfolio (Chuẩn ngang 1920 × 1080 px)
-          </p>
-          <p class="text-xs sm:text-sm text-[#4A6FA5] mt-1 max-w-lg">
-            Bấm vào khung này hoặc kéo-thả ảnh ngang <strong class="text-[#15315B]">1920 × 1080</strong> từ máy tính của bạn vào để hiển thị toàn màn hình
-          </p>
-          <span class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2575FC] text-white text-xs sm:text-sm font-bold shadow-md">
-            <span>📁 Chọn ảnh 1920 × 1080</span>
-          </span>
-        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
 
-        <!-- Thanh công cụ nổi góc trên phải -->
-        <div class="absolute top-4 right-4 z-20 flex items-center gap-2">
-          <button type="button"
-                  onclick="document.getElementById('topBannerInput').click()"
-                  class="px-4 py-2 rounded-full bg-white/95 hover:bg-[#FFF5C0] border-2 border-[#CBE5FF] text-xs font-extrabold text-[#15315B] shadow-md cursor-pointer transition">
-            🖼️ Đổi ảnh (1920×1080)
-          </button>
-          <button type="button"
-                  id="removeTopBannerBtn"
-                  onclick="resetTopBanner()"
-                  class="hidden px-3.5 py-2 rounded-full bg-[#15315B]/85 hover:bg-[#15315B] text-white text-xs font-bold shadow-md cursor-pointer transition">
-            ✕ Xóa ảnh
-          </button>
-        </div>
-
-        <input id="topBannerInput" type="file" accept="image/*" class="hidden" onchange="handleTopBannerFile(this.files[0])" />
-      </div>
-
-      <!-- ================================================================= -->
-      <!-- TẦNG 1: HERO BANNER (NHÂN VẬT 3D BÊN TRÁI + LỜI CHÀO BÊN PHẢI)     -->
-      <!-- ================================================================= -->
-      <header class="deborah-hero-stage max-w-5xl mx-auto relative overflow-hidden p-6 sm:p-10">
+          <!-- Cột Trái: Nhân vật 3D Clay vẫy tay & 5 Huy hiệu công cụ lơ lửng -->
+          <div class="md:col-span-5 relative flex items-center justify-center min-h-[290px] sm:min-h-[340px]">
+            <!-- Vòng hào quang 3D phía sau nhân vật -->
+            <div class="w-60 h-60 sm:w-72 sm:h-72 rounded-full bg-gradient-to-b from-[#B9DCFF] via-[#E8F4FF] to-[#FFF2B2] border-4 border-white shadow-inner flex items-end justify-center overflow-hidden relative">
+              <!-- Nhân vật 3D Clay Marketer vẫy tay -->
+              <svg viewBox="0 0 260 280" class="w-56 h-60 sm:w-64 sm:h-68 drop-shadow-md">
+                <defs>
+                  <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFE6D5"/>
+                    <stop offset="100%" stop-color="#F7C7AE"/>
+                  </linearGradient>
+                  <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3B2F2F"/>
+                    <stop offset="100%" stop-color="#1E191A"/>
                   </linearGradient>
                   <linearGradient id="hoodieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#FFF099"/>
@@ -1494,7 +1472,7 @@
       p2.classList.remove('page-hidden');
       p2.classList.add('page-visible');
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
       setActiveNavTab(targetTab);
       showFunMessage('🎉 Chào mừng bạn đến với Portfolio của Đoàn Thị Tố Uyên!');
     }
@@ -1510,7 +1488,7 @@
       p1.classList.remove('page-hidden');
       p1.classList.add('page-visible');
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function setActiveNavTab(tabName) {
@@ -1645,53 +1623,6 @@
       const nameVal = document.getElementById('contactName').value.trim();
       showFunMessage(`🎉 Cảm ơn ${nameVal || 'bạn'}! Lời nhắn đã được gửi tới Tố Uyên.`);
       event.target.reset();
-    }
-
-    // =================================================================
-    // 6. XỬ LÝ TẢI ẢNH BANNER KHỔ NGANG 1920 x 1080
-    // =================================================================
-    function handleTopBannerFile(file) {
-      if (!file || !file.type.startsWith('image/')) {
-        showFunMessage('⚠️ Vui lòng chọn đúng định dạng tệp hình ảnh (JPG, PNG, WebP)!');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = document.getElementById('topBannerImg');
-        const placeholder = document.getElementById('topBannerPlaceholder');
-        const removeBtn = document.getElementById('removeTopBannerBtn');
-        if (img && placeholder) {
-          img.src = e.target.result;
-          img.classList.remove('hidden');
-          placeholder.classList.add('hidden');
-          if (removeBtn) removeBtn.classList.remove('hidden');
-          showFunMessage('🖼️ Đã cập nhật ảnh Banner 1920 × 1080 thành công!');
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function handleTopBannerDrop(event) {
-      event.preventDefault();
-      const dropzone = document.getElementById('topBannerDropzone');
-      if (dropzone) dropzone.classList.remove('ring-4', 'ring-[#2575FC]');
-      const file = event.dataTransfer && event.dataTransfer.files[0];
-      if (file) handleTopBannerFile(file);
-    }
-
-    function resetTopBanner() {
-      const img = document.getElementById('topBannerImg');
-      const placeholder = document.getElementById('topBannerPlaceholder');
-      const removeBtn = document.getElementById('removeTopBannerBtn');
-      const input = document.getElementById('topBannerInput');
-      if (img && placeholder) {
-        img.src = '';
-        img.classList.add('hidden');
-        placeholder.classList.remove('hidden');
-        if (removeBtn) removeBtn.classList.add('hidden');
-        if (input) input.value = '';
-        showFunMessage('↩️ Đã xóa ảnh Banner!');
-      }
     }
   </script>
 </body>
