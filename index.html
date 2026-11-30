@@ -35,8 +35,9 @@
       user-select: none;
     }
 
+    /* Bỏ scroll-behavior: smooth để fix triệt để lỗi khoảng trắng khi chuyển trang */
     html {
-      scroll-behavior: smooth;
+      
     }
 
     body {
@@ -853,7 +854,7 @@
   <section id="pageTwo" class="page-section page-hidden relative min-h-screen w-full pb-12">
 
     <!-- Thanh điều hướng kính mờ hiện đại (4 Tab: Home, About, Projects, Contact) -->
-    <div class="sticky top-3 z-40 px-4">
+    <div class="fixed top-3 left-0 w-full z-50 px-4 transition-all duration-300">
       <nav aria-label="Điều hướng Portfolio" class="glass-nav-pill max-w-3xl mx-auto rounded-full px-3 sm:px-5 py-2 flex items-center justify-between gap-2">
         <button type="button" onclick="backToPageOne()" class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full hover:bg-white/70 transition cursor-pointer" title="Quay về Trang 1">
           <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-[#2575FC] to-[#FFE066] shadow-xs"></span>
@@ -883,17 +884,17 @@
     </div>
 
     <!-- NỘI DUNG CHÍNH TRANG 2 -->
-    <div id="pageTwoContent" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-4 space-y-10 sm:space-y-12">
+    <div id="pageTwoContent" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-24 space-y-10 sm:space-y-12">
 
       <!-- ================================================================= -->
       <!-- BANNER CỐ ĐỊNH 1920 x 1080 (CHỈ CẦN UP FILE banner.jpg LÊN GITHUB) -->
       <!-- ================================================================= -->
       <div class="w-full max-w-[1920px] mx-auto aspect-[16/9] rounded-[34px] border-3 border-white overflow-hidden shadow-lg bg-gradient-to-br from-[#E8F4FF] via-[#FFFDF5] to-[#FFF5C8]">
-        <!-- Đặt file ảnh của bạn cùng thư mục với index.html và đổi tên thành banner.jpg (nếu dùng .png thì sửa src="./banner.png") -->
+        <!-- Code sẽ tự động dò tìm file banner.jpg hoặc banner.png của bạn -->
         <img
           src="./banner.jpg"
           alt="Doan Thi To Uyen Portfolio Banner"
-          onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/E8F4FF/15315B?text=DOAN+THI+TO+UYEN+PORTFOLIO+(1920x1080)';"
+          onerror="handleBannerFallback(this)"
           class="w-full h-full object-cover block select-none pointer-events-none"
         />
       </div>
@@ -1472,7 +1473,10 @@
       p2.classList.remove('page-hidden');
       p2.classList.add('page-visible');
 
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      // Cuộn sát mép trên cùng tức thì để không hở khoảng trắng
+      window.scrollTo(0, 0);
+      setTimeout(() => window.scrollTo(0, 0), 10);
+
       setActiveNavTab(targetTab);
       showFunMessage('🎉 Chào mừng bạn đến với Portfolio của Đoàn Thị Tố Uyên!');
     }
@@ -1488,7 +1492,8 @@
       p1.classList.remove('page-hidden');
       p1.classList.add('page-visible');
 
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo(0, 0);
+      setTimeout(() => window.scrollTo(0, 0), 10);
     }
 
     function setActiveNavTab(tabName) {
@@ -1623,6 +1628,21 @@
       const nameVal = document.getElementById('contactName').value.trim();
       showFunMessage(`🎉 Cảm ơn ${nameVal || 'bạn'}! Lời nhắn đã được gửi tới Tố Uyên.`);
       event.target.reset();
+    }
+
+    // =================================================================
+    // 6. XỬ LÝ ẢNH BANNER DỰ PHÒNG & ĐUÔI FILE
+    // =================================================================
+    function handleBannerFallback(img) {
+      if (img.src.endsWith('banner.jpg')) {
+        img.src = './banner.png'; // Thử định dạng .png
+      } else if (img.src.endsWith('banner.png')) {
+        img.src = './banner.jpeg'; // Thử định dạng .jpeg
+      } else {
+        // Nếu không có file nào khớp (như khi đang xem trước), hiển thị ảnh nền pastel 3D đẹp mắt
+        img.src = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80';
+        img.onerror = null; // Ngừng vòng lặp
+      }
     }
   </script>
 </body>
